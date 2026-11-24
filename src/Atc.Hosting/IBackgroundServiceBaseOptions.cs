@@ -47,4 +47,20 @@ public interface IBackgroundServiceBaseOptions
     /// </para>
     /// </remarks>
     public ushort? MaxWorkDurationSeconds => null;
+
+    /// <summary>
+    /// Gets the number of failed units of work in a row after which the service is reported as not running.
+    /// Defaults to <see langword="null"/>: no limit.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// A failed unit of work is a <c>DoWorkAsync</c> run that threw, was handled by <c>OnExceptionAsync</c>, and is retried.
+    /// When the number of failures in a row reaches this value, the service reports itself as not running until a run succeeds.
+    /// When <see langword="null"/> or 0, there is no limit, and a service that fails on every run keeps reporting itself as running.
+    /// </para>
+    /// <para>
+    /// To set it from configuration, the options class must declare the property, like <see cref="Enabled"/>.
+    /// </para>
+    /// </remarks>
+    public ushort? MaxConsecutiveFailures => null;
 }
